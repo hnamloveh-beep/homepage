@@ -672,12 +672,12 @@ const LINKS = {
   group: 'https://qnmsg.kaist.ac.kr'
 };
 
-/* Google Scholar, read on 24 December 2026. papers: number in the CV -> citations.
+/* Google Scholar, read on 28 December 2026. papers: number in the CV -> citations.
    Papers without a value here show their OpenAlex count (c in PAPERS) with a small mark. */
 const SCHOLAR = {
-  date: '2026-12-24', citations: 1966, h: 22, i10: 34,
-  years: { 2010: 10, 2011: 10, 2012: 19, 2013: 29, 2014: 54, 2015: 59, 2016: 77, 2017: 92, 2018: 135, 2019: 140, 2020: 156, 2021: 157, 2022: 192, 2023: 200, 2024: 202, 2025: 222, 2026: 186 },
-  papers: { 22: 342, 10: 148, 23: 138, 15: 115, 7: 95, 28: 91, 27: 91, 26: 89, 17: 89, 8: 65, 32: 60, 21: 56, 25: 51, 19: 49, 18: 35, 42: 33, 13: 31, 36: 30, 29: 30, 1: 30 }
+  date: '2026-12-28', citations: 1970, h: 22, i10: 34,
+  years: { 2010: 10, 2011: 10, 2012: 19, 2013: 29, 2014: 54, 2015: 59, 2016: 77, 2017: 92, 2018: 135, 2019: 140, 2020: 156, 2021: 157, 2022: 192, 2023: 201, 2024: 202, 2025: 222, 2026: 189 },
+  papers: { 22: 343, 10: 149, 23: 138, 15: 115, 7: 95, 28: 91, 27: 91, 26: 89, 17: 89, 8: 65, 32: 60, 21: 56, 25: 52, 19: 49, 18: 35, 42: 34, 13: 31, 36: 30, 29: 30, 1: 30 }
 };
 
 /* The research classes, in the order of the page. A class with figures in motion (the list SHOWS in scenes.js) has a screen of its own;
@@ -885,7 +885,7 @@ const REFEREES = [
       its title and elements only.
    Whatever cannot be reached is skipped, and the stored content stays.
 ------------------------------------------------------------------- */
-const LIVE = { openalexAuthor: 'A5001628412', sheet: '', addFrom: '2026-01-01', slidesMax: 6, slideYears: 1 };
+const LIVE = { openalexAuthor: 'A5001628412', sheet: '1I6T1JcCp-gvn3Un0QHxEfTdkgqFLzLB-hNjdZAGRpcQ', addFrom: '2026-01-01', slidesMax: 6, slideYears: 1 };
 
 const ELEMENTS = 'H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn'.split(' ');
 const ELEMENT_SET = new Set(ELEMENTS);
@@ -1019,7 +1019,7 @@ function storedState() {
     papers: PAPERS.map(p => Object.assign({}, p, { cd: OPENALEX_DATE }, SCHOLAR.papers[p.n] == null ? { s: null, sd: '' } : { s: SCHOLAR.papers[p.n], sd: SCHOLAR.date }, { stage: Object.keys(STAGES).find(k => STAGES[k].papers.includes(p.n)) || '' })),
     citations: SCHOLAR.citations, h: SCHOLAR.h, i10: SCHOLAR.i10, years: Object.assign({}, SCHOLAR.years), date: SCHOLAR.date,
     slides: SLIDES.map(s => ({ doi: cleanDoi((PAPERS.find(p => p.n === s.n) || {}).doi), head: s.head, credit: s.credit, steps: s.steps, from: 'stored' })),
-    profile: { positions: POSITIONS, education: EDUCATION, funds: FUNDS, referees: REFEREES, person: PERSON, patents: PATENTS }, talks: PROCEEDINGS.slice(), live: false
+    profile: { positions: POSITIONS, education: EDUCATION, funds: FUNDS, referees: REFEREES, person: PERSON, patents: PATENTS }, talks: PROCEEDINGS.slice(), live: false, read: []
   };
 }
 /* citations of a paper and the day they were read: Google Scholar if known, otherwise OpenAlex */
@@ -1030,10 +1030,16 @@ function sourceOf(counts) {
   const read = !days.length ? unknown : (days.length > 1 ? 'read between ' + first + ' and ' + last : 'read on ' + last) + (counts.some(c => !c.on) ? ' or ' + unknown : '');
   return (counts[0].scholar ? 'Google Scholar, ' : 'OpenAlex, ') + read;
 }
-/* the sentence under a list of papers; brief: for the narrow place on a phone */
+/* the days of several counts in few words: "28 Dec 2026", or "up to" the last one */
+function shortDays(counts) {
+  const days = [...new Set(counts.map(c => c.on).filter(Boolean))].sort(), last = niceDate(days[days.length - 1]).replace(/ (\w{3})\w* /, ' $1 '), open = counts.some(c => !c.on);
+  return !days.length ? 'day not noted' : (days.length > 1 ? 'up to ' : '') + last + (open ? ' or not noted' : '');
+}
+/* the sentence under a list of papers; brief: for the narrow place on a phone, where two lines would push a paper off the page of the list */
 function countNote(papers, brief) {
   const all = papers.map(cites).filter(c => !c.none), a = all.filter(c => c.scholar), b = all.filter(c => !c.scholar);
   if (a.length && b.length && new Set(all.map(c => c.on || '')).size === 1 && all[0].on) return (brief ? 'Citations: Google Scholar, °\u00a0OpenAlex, read on ' : 'Citations per paper from Google Scholar and, where marked °, from OpenAlex, read on ') + niceDate(all[0].on) + '.';
+  if (a.length && b.length && brief) return 'Citations: Google Scholar, ' + shortDays(a) + '; °\u00a0OpenAlex, ' + shortDays(b) + '.';
   return a.length ? 'Citations per paper from ' + sourceOf(a) + (b.length ? ', and where marked ° from ' + sourceOf(b) : '') + '.' : b.length ? 'Citations marked ° from ' + sourceOf(b) + '.' : '';
 }
 
@@ -1161,12 +1167,12 @@ async function refresh() {
   const state = storedState();
   if (LIVE.sheet) {
     const names = ['papers', 'slides', 'numbers', 'profile'], got = await Promise.allSettled(names.map(t => readTab(LIVE.sheet, t))), tabs = {};
-    got.forEach((g, i) => { if (g.status === 'fulfilled') { tabs[names[i]] = g.value; state.live = true; } });
+    got.forEach((g, i) => { if (g.status === 'fulfilled') { tabs[names[i]] = g.value; state.live = true; state.read.push(names[i]); } });
     mergeSheet(state, tabs);
   }
   try {
     const works = await getJSON(OPENALEX + '?filter=author.id:' + LIVE.openalexAuthor + '&per_page=100&sort=publication_date:desc&select=id,doi,display_name,type,publication_year,publication_date,is_retracted,is_paratext,primary_location,biblio,authorships,cited_by_count');
-    mergeOpenAlex(state, works.results || []); state.live = true;
+    mergeOpenAlex(state, works.results || []); state.live = true; state.read.push('OpenAlex');
     const lead = slidesFor(state).filter(x => x.s.from === 'auto').map(x => x.p), bare = state.papers.filter(p => p.added && !p.m);
     await Promise.allSettled([askByDoi(state)].concat([...new Set(lead.concat(bare))].filter(p => p.id).slice(0, 8).map(async p => {
       const w = await getJSON(OPENALEX + '/' + String(p.id).split('/').pop() + '?select=abstract_inverted_index'), text = abstractOf(w.abstract_inverted_index);
@@ -2094,7 +2100,7 @@ function wirePage() {
 drawTable(); wireTable(); wireFilm(); wirePage(); wireDeck(); renderAll();
 if (!still) run(true);
 if (location.hash.length > 1 && $(location.hash.slice(1))) go(location.hash.slice(1), true);
-refresh().then(s => { if (s.live) { state = s; renderAll(); } });
+refresh().then(s => { if (s.live) { state = s; renderAll(); } document.documentElement.dataset.read = s.read.join(' '); });   // data-read in the first tag of the page: which tabs of the sheet were reached, and whether OpenAlex was
 window.__home = { choose, layout, chooseKind, run, setFilter, go, here, showSlide, setPlay, film, scenes: () => scenes, state: () => state, use(s) { state = s; renderAll(); } };
 }
 </script>
