@@ -820,7 +820,7 @@ const PAPERS = [
 const SCREENED = 'Li Be B C N F Na Mg Al Si P S Cl K Ca Sc Ti V Cr Mn Fe Co Ni Cu Ga Ge As Se Br Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Cs Ba La Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi'.split(' ');
 
 const PROCEEDINGS = [
-  { y: 2019, t: 'Improved Mobility and Stability of Indium-free Oxide Thin Film Transistor by Metal Capping Layer', a: 'Ji-Min Park, Ho-Hyun Nahm, Hyun-Suk Kim', v: 'Proceedings of the International Display Workshops', d: '26, 563', doi: '10.36463/idw.2019.0563' },
+  { y: 2019, t: 'Improved Field Effect Mobility and Stability of Indium-free Oxide Thin Film Transistor by Metal Capping Layer', a: 'Ji-Min Park, Ho-Hyun Nahm, Hyun-Suk Kim', v: 'Proceedings of the International Display Workshops', d: '26, 563–566', doi: '10.36463/idw.2019.0563' },
   { y: 2019, t: 'Highly Stable Thin-Film Transistors Based on Amorphous Perovskite Semiconductors', a: 'Hyoung-Do Kim, Ji-Min Park, Ho-Hyun Nahm, Hyun-Suk Kim*', v: 'SID Symposium Digest', d: '50, 1337–1340', doi: '10.1002/sdtp.13182' },
   { y: 2012, t: 'Microscopic Mechanism of the Negative Bias and Illumination Stress Instability of Amorphous Oxide TFTs', a: 'Yong-Sung Kim, Ho-Hyun Nahm, Dae Hwan Kim', v: 'SID Symposium Digest', d: '43, 95–97', doi: '10.1002/j.2168-0159.2012.tb05719.x' },
   { y: 2012, t: 'Physical Model and Simulation Platform for High-Level Instability-Aware Design of Amorphous Oxide Semiconductor Thin-Film Transistors', a: 'Dae Hwan Kim, Woojoon Kim, Yongsik Kim, Inseok Hur, Minkyung Bae, Dongsik Kong, Hyun Kwang Jeong, Dong Myong Kim, Byung Ahn, Gun Hee Kim, Je-Hun Lee, Ho-Hyun Nahm, Yong-Sung Kim', v: 'SID Symposium Digest', d: '43, 11–14', doi: '10.1002/j.2168-0159.2012.tb05695.x' }
@@ -828,7 +828,7 @@ const PROCEEDINGS = [
 
 const POSITIONS = [
   { from: 'Jun 2017', to: 'now', role: 'Research Assistant Professor', at: 'Department of Physics, KAIST', place: 'Daejeon', stage: 'kaist' },
-  { from: 'May 2016', to: 'Jun 2017', role: 'Contract Research Scientist', at: 'Graduate School of Nanoscience and Technology, KAIST', place: 'Daejeon' },
+  { from: 'Jun 2016', to: 'Jun 2017', role: 'Contract Research Scientist', at: 'Graduate School of Nanoscience and Technology, KAIST', place: 'Daejeon' },
   { from: 'May 2013', to: 'Apr 2016', role: 'Postdoctoral Researcher', at: 'Center for Correlated Electron Systems, Institute for Basic Science, and Department of Physics and Astronomy, Seoul National University', place: 'Seoul', stage: 'snu' },
   { from: 'May 2011', to: 'Apr 2013', role: 'Postdoctoral Researcher', at: 'Korea Research Institute of Standards and Science (KRISS)', place: 'Daejeon', stage: 'kriss' },
   { from: 'Dec 2010', to: 'Mar 2011', role: 'Postdoctoral Researcher', at: 'National Institute for Materials Science (NIMS) and Institute for Solid State Physics, University of Tokyo', place: 'Japan' },
@@ -868,7 +868,7 @@ const PATENTS = [
 
 const REFEREES = [
   { name: 'Yong-Hyun Kim', title: 'Professor', at: 'Department of Physics, KAIST', address: '291 Daehak-ro, Yuseong-gu, Daejeon 34141, South Korea', mail: 'yong.hyun.kim\u0040kaist.ac.kr' },
-  { name: 'Tae Won Noh', title: 'Professor', at: 'Department of Physics and Astronomy, Seoul National University', address: '1 Gwanak-ro, Gwanak-gu, Seoul 08826, South Korea', mail: 'twnoh\u0040snu.ac.kr' },
+  { name: 'Tae Won Noh', title: 'Professor', at: 'Korea Institute for Advanced Study (KIAS)', address: '85 Hoegi-ro, Dongdaemun-gu, Seoul 02455, South Korea', mail: 'twnoh\u0040snu.ac.kr' },
   { name: 'Yong-Sung Kim', title: 'Principal Researcher', at: 'Korea Research Institute of Standards and Science (KRISS)', address: '267 Gajeong-ro, Yuseong-gu, Daejeon 34113, South Korea', mail: 'yongsung.kim\u0040kriss.re.kr' },
   { name: 'Osamu Sugino', title: 'Professor', at: 'Institute for Solid State Physics, University of Tokyo', address: '5-1-5 Kashiwanoha, Kashiwa, Chiba 277-8581, Japan', mail: 'sugino\u0040issp.u-tokyo.ac.jp' },
   { name: 'Chul-Hong Park', title: 'Professor', at: 'Research Center for Dielectric and Advanced Matter Physics (RCDAMP) and Department of Physics Education, Pusan National University', address: '2 Busandaehak-ro 63beon-gil, Geumjeong-gu, Busan 46241, South Korea', mail: 'cpark\u0040pusan.ac.kr' }
@@ -1073,7 +1073,9 @@ function mergeSheet(state, tabs) {
   (tabs.papers || []).forEach(r => {
     if (/^conference/i.test(r.type)) {   // conference papers have their own list
       const doi = cleanDoi(r.doi), old = state.talks.findIndex(t => (doi && t.doi === doi) || (r.title && key(t.t) === key(r.title)));
-      if (no(r.show)) { if (old >= 0) state.talks.splice(old, 1); } else if (old < 0 && r.title && r.year) state.talks.unshift({ y: number(r.year), t: r.title, a: r.authors || '', v: r.journal || '', d: r.volume_pages || '', doi });
+      if (no(r.show)) { if (old >= 0) state.talks.splice(old, 1); return; }
+      if (old >= 0) { const o = state.talks[old]; state.talks[old] = Object.assign({}, o, { y: number(r.year) || o.y, t: r.title || o.t, a: r.authors || o.a, v: r.journal || o.v, d: r.volume_pages || o.d, doi: doi || o.doi }); }   // what the sheet corrects replaces the stored words
+      else if (r.title && r.year) state.talks.unshift({ y: number(r.year), t: r.title, a: r.authors || '', v: r.journal || '', d: r.volume_pages || '', doi });
       return;
     }
     let p = find(r);
