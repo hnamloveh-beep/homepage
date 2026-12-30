@@ -301,7 +301,7 @@ dt { padding-right: 1.2em; color: var(--ink2); }
    Titles always stand in the same place; text is a narrow column at the left, figures take the rest. */
 html[data-form=wide] {
   --rail: calc(var(--base) * 15.4); --big: calc(var(--base) * 2.05); --top: calc(var(--base) * 2.3); --low: calc(var(--base) * 1.9);
-  --page: calc(var(--vw) * 100 - var(--rail)); --pad: max(calc(var(--base) * 2.7), calc((var(--page) - var(--base) * 96) / 2)); --inner: calc(var(--page) - 2 * var(--pad)); --text: 25.5em;
+  --page: calc(var(--vw) * 100 - var(--rail)); --pad: max(calc(var(--base) * 2.7), calc((var(--page) - var(--base) * 96) / 2)); --inner: calc(var(--page) - 2 * var(--pad)); --half: calc((var(--inner) - var(--base) * 3.6) / 2);   /* text and figure stand side by side, both as wide as this */
 }
 html[data-form=wide] .hint { display: none; }
 html[data-form=wide] .rail { position: absolute; left: 0; top: 0; bottom: 0; width: var(--rail); display: flex; flex-direction: column; padding: calc(var(--top) + var(--base) * .3) 0 calc(var(--low) - var(--base) * .3) calc(var(--base) * 1.5); font-size: calc(var(--base) * .97); background: var(--mist); overflow: hidden; transition: background-color .3s, color .3s; }
@@ -342,27 +342,28 @@ html[data-form=wide] .lead { display: contents; } html[data-form=wide] #statemen
 html[data-form=wide] .key .nb { margin-right: .7em; } html[data-form=wide] .key .nb i:first-child { margin-left: 0; }
 html[data-form=wide] .map { grid-column: 1 / 3; margin-top: 1em; }
 
-html[data-form=wide] .class { --fig: calc(var(--inner) - var(--base) * 28.7); display: grid; grid-template-columns: var(--text) minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); column-gap: calc(var(--base) * 3.2); }
+html[data-form=wide] .class { display: grid; grid-template-columns: var(--half) var(--half); grid-template-rows: auto auto minmax(0, 1fr); column-gap: calc(var(--base) * 3.6); }
 html[data-form=wide] .class .what { grid-area: 1 / 1; } html[data-form=wide] .class .source { grid-area: 2 / 1; } html[data-form=wide] .class .latest { grid-area: 3 / 1; min-height: 0; } html[data-form=wide] .class .move { grid-area: 1 / 2 / 4 / 3; }
 html[data-form=wide] .source, html[data-form=wide] .latest { margin-top: 1.1em; padding-top: .9em; border-top: 1px solid var(--line); }
 html[data-form=wide] .what > p, html[data-form=wide] .say p, html[data-form=wide] .also > p { margin-top: .6em; text-wrap: pretty; }
-html[data-form=wide] .shows button { min-height: 2.1em; } html[data-form=wide][data-view=tablet] .shows button { min-height: 34px; } html[data-form=wide] .move canvas { flex: 1 1 0; height: 0; margin-top: .9em; min-height: 10em; max-height: calc(var(--fig) * .86); }
+html[data-form=wide] .shows button { min-height: 2.1em; } html[data-form=wide][data-view=tablet] .shows button { min-height: 34px; } html[data-form=wide] .move canvas { flex: 1 1 0; height: 0; margin-top: .9em; min-height: 10em; max-height: calc(var(--half) * .8); }
 html[data-form=wide] .play { margin-top: .5em; } html[data-form=wide] .tell { min-height: 2.8em; }
 html[data-form=wide] .latest h3 { font-size: 1em; } html[data-form=wide] .latest .text { margin-top: .2em; }
 html[data-form=wide] .more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1fr); column-gap: calc(var(--base) * 3.2); }
 html[data-form=wide] .more .what { grid-row: 1 / 3; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); grid-template-rows: subgrid; }
 html[data-form=wide] .more .also { min-height: 0; margin-top: 1.1em; padding-top: .4em; border-top: 1px solid var(--line); } html[data-form=wide] .more h4 { margin-top: .5em; }
 
-html[data-form=wide] .film { display: grid; grid-template-columns: var(--text) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; column-gap: calc(var(--base) * 3.2); }
-html[data-form=wide] .film .top { grid-area: 1 / 1; } html[data-form=wide] .film .top p { margin-top: .35em; }
-html[data-form=wide] .film figure { grid-area: 1 / 2 / 3 / 3; } html[data-form=wide] .stage { flex: 1 1 0; }
-html[data-form=wide] .story { grid-area: 2 / 1; margin-top: 1.8em; }
+/* title, text beside picture, strip: the room that is left goes in equal parts above and below the middle, and a little less of it under the strip. In a low window the picture gives way, never the text */
+html[data-form=wide] .film { display: grid; grid-template-columns: var(--half) var(--half); grid-template-rows: auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(calc(var(--vh) * 100 - var(--vw) * 70), .8fr); column-gap: calc(var(--base) * 3.6); }   /* in a window that is nearly square the height to spare stays below, as on the research screens (else 0) */
+html[data-form=wide] .film .top { grid-area: 1 / 1 / 2 / 3; } html[data-form=wide] .film .top p { margin-top: .35em; }
+html[data-form=wide] .film figure { grid-area: 3 / 2; margin-top: 1.2em; } html[data-form=wide] .stage { flex: 0 1 clamp(calc(var(--half) * .8), calc(var(--vh) * 54), var(--half)); }   /* on a tablet held sideways, where there is more height than on a PC, up to a square */
+html[data-form=wide] .story { grid-area: 3 / 1; margin-top: 1.2em; }
 html[data-form=wide] .story h3 { font-size: 1.6em; }
 html[data-form=wide] .story ol { margin-top: 1.4em; display: grid; gap: 1.1em; }
 html[data-form=wide] .story li { font-size: 1.05em; padding-left: 1em; box-shadow: inset 2px 0 0 transparent; }
 html[data-form=wide] .story li[data-at=now] { box-shadow: inset 2px 0 0 #fff; }
 html[data-form=wide] .story li[data-at=past] { opacity: .72; } html[data-form=wide] .story li[data-at=next] { opacity: .5; }
-html[data-form=wide] .reel { grid-area: 3 / 1 / 4 / 3; margin-top: 1.4em; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2em; }
+html[data-form=wide] .reel { grid-area: 5 / 1 / 6 / 3; margin-top: 1.4em; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2em; }
 .cuts { min-width: 0; } html[data-form=wide] .cuts { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: .9em; }
 html[data-form=wide] .cut span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 
@@ -434,7 +435,7 @@ html[data-form=tall] .map { flex: 1 1 0; margin-top: .9em; } html[data-form=tall
 html[data-form=tall] .class { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; column-gap: calc(var(--base) * 2.2); }
 html[data-form=tall] .class .what { grid-area: 1 / 1 / 2 / 3; display: grid; grid-template-columns: subgrid; } html[data-form=tall] .class .what p { margin-top: .25em; text-wrap: pretty; }
 html[data-form=tall] .class .move { grid-area: 2 / 1 / 3 / 3; margin-top: 1.1em; justify-content: center; }
-html[data-form=tall] .move canvas { flex: 1 1 0; height: 0; margin-top: .5em; min-height: 12em; max-height: calc(var(--inner) * min(.92, var(--tall) * 1.1)); }
+html[data-form=tall] .move canvas { flex: 1 1 0; height: 0; margin-top: .5em; min-height: 12em; max-height: calc(var(--inner) * .7); }
 html[data-form=tall] .play { margin-top: .4em; } html[data-form=tall] .tell { min-height: 1.4em; }
 html[data-form=tall] .source, html[data-form=tall] .latest { margin-top: 1em; padding-top: .8em; border-top: 1px solid var(--line); } html[data-form=tall] .latest h3 { font-size: 1em; } html[data-form=tall] .latest .text { min-height: 34px; margin-top: .15em; }
 html[data-form=tall] .more { display: grid; grid-template-rows: repeat(3, auto); align-content: space-between; row-gap: 1.2em; }
@@ -442,7 +443,7 @@ html[data-form=tall] .more .what { display: grid; grid-template-columns: minmax(
 html[data-form=tall] .more .say p { margin-top: .5em; text-wrap: pretty; } html[data-form=tall] .more .also li:first-child { margin-top: .2em; } html[data-form=tall] .more .text { min-height: 34px; } html[data-form=tall] .more h4 { margin-top: .4em; }
 
 html[data-form=tall] .film { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto auto; }
-html[data-form=tall] .film .top { display: flex; align-items: baseline; justify-content: space-between; } html[data-form=tall] .film figure { margin-top: .9em; } html[data-form=tall] .stage { flex: 1 1 0; min-height: 11em; max-height: calc(var(--inner) * .92); }
+html[data-form=tall] .film .top { display: flex; align-items: baseline; justify-content: space-between; } html[data-form=tall] .film figure { margin-top: .9em; justify-content: center; } html[data-form=tall] .stage { flex: 1 1 0; min-height: 11em; max-height: calc(var(--inner) * .76); }
 html[data-form=tall] .reel { order: 1; margin-top: 1em; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.2em; } html[data-form=tall] .cuts { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 7px; }
 html[data-form=tall] .cut { min-height: 40px; } html[data-form=tall] .cut span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 html[data-form=tall] .story { order: 2; margin-top: 1em; } html[data-form=tall] .story h3 { font-size: 1.6em; }
@@ -499,8 +500,8 @@ html[data-form=phone] .run output { font-size: .9em; color: var(--ink2); }
 html[data-form=phone] .lead p { margin-top: .5em; } html[data-form=phone] .key { line-height: 1.6 !important; } html[data-form=phone] .key .nb { margin-right: .6em; } html[data-form=phone] .key .nb i:first-child { margin-left: 0; }
 html[data-form=phone] .map { flex: 1 1 auto; display: flex; flex-direction: column; margin-top: .7em; } html[data-form=phone] .classes { flex: 1 0 auto; grid-template-rows: repeat(6, minmax(max-content, 1fr)); max-height: 46em; }
 html[data-form=phone] .class .what p { margin-top: .3em; line-height: 1.34; }
-html[data-form=phone] .class .move { flex: 1 1 0; margin-top: .6em; min-height: max-content; }
-html[data-form=phone] .move canvas { flex: 1 1 0; height: 0; min-height: 11.8em; max-height: calc(var(--vw) * min(98, var(--tall) * 106)); margin-top: .5em; } html[data-form=phone] .shows { gap: 4px; } html[data-form=phone] .shows button { min-height: 32px; padding: 0 .6em; font-size: min(.93em, calc(var(--vw) * 3.35)); }
+html[data-form=phone] .class .move { flex: 1 1 0; margin-top: .6em; min-height: max-content; justify-content: space-evenly; }
+html[data-form=phone] .move canvas { flex: 1 1 0; height: 0; min-height: 10.6em; max-height: calc(var(--vw) * 50); margin-top: .5em; } html[data-form=phone] .shows { gap: 4px; } html[data-form=phone] .shows button { min-height: 32px; padding: 0 .6em; font-size: min(.93em, calc(var(--vw) * 3.35)); }
 html[data-form=phone] .play { height: 32px; } html[data-form=phone] .tell p { line-height: 1.34; }
 html[data-form=phone] .source { margin-top: .6em; padding-top: .55em; border-top: 1px solid var(--line); }
 html[data-form=phone] .latest { display: flex; flex-direction: column; margin-top: .5em; padding-top: .45em; border-top: 1px solid var(--line); }
@@ -509,9 +510,9 @@ html[data-form=phone] .latest .text { align-self: flex-start; min-height: 34px; 
 html[data-form=phone] .more { justify-content: space-around; } html[data-form=phone] .more .what > p, html[data-form=phone] .more .say p { margin-top: .3em; line-height: 1.34; } html[data-form=phone] .more .also > p { margin-top: .5em; line-height: 1.34; } html[data-form=phone] .more .also h4 { margin-top: .35em; } html[data-form=phone] .more .text { min-height: 34px; }
 
 html[data-form=phone] .film .top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-html[data-form=phone] .film figure { flex: 1 1 0; min-height: auto; order: 2; margin: .7em calc(-1 * var(--side)) 0; }   /* never lower than picture and credit together: otherwise the credit runs into the headline, and the text is not made smaller */
-html[data-form=phone] .stage { flex: 1 1 0; min-height: 11em; border-radius: 0; } html[data-form=phone] .film figcaption { padding: 0 var(--side); }
-html[data-form=phone] .story { order: 3; margin-top: .7em; }
+html[data-form=phone] .film figure { flex: 1 1 0; min-height: auto; max-height: calc(var(--vw) * 80 + 4.8em); order: 2; margin: auto 0; padding: 1.1em 0; justify-content: center; }   /* never lower than picture and credit together: otherwise the credit runs into the headline, and the text is not made smaller */
+html[data-form=phone] .stage { flex: 1 1 0; min-height: 10em; max-height: calc(var(--vw) * 80); }
+html[data-form=phone] .story { order: 3; }
 html[data-form=phone] .story ol { display: grid; margin-top: .7em; }
 html[data-form=phone] .story li { grid-area: 1 / 1; line-height: 1.38; opacity: 0; pointer-events: none; }
 html[data-form=phone] .story li[data-at=now] { opacity: 1; pointer-events: auto; }
@@ -519,7 +520,7 @@ html[data-form=phone] .reel { display: contents; }
 html[data-form=phone] .cuts { order: 1; display: flex; gap: 5px; margin-top: 4px; }
 html[data-form=phone] .cut { flex: 1; height: 30px; padding: 0; } html[data-form=phone] .cut i { top: 14px; }
 html[data-form=phone] .cut b, html[data-form=phone] .cut span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-html[data-form=phone] .keys { order: 4; margin-top: .5em; } html[data-form=phone] .keys button { flex: 1; height: 36px; }
+html[data-form=phone] .keys { order: 4; margin-top: auto; padding-top: .5em; }   /* room that is left goes in equal parts above and below the picture and above the buttons */ html[data-form=phone] .keys button { flex: 1; height: 36px; }
 
 html[data-form=phone] .totals { justify-content: space-between; margin-top: .8em; gap: 0 8px; } html[data-form=phone] .totals b { font-size: 1.75em; }
 html[data-form=phone] #source { margin-top: .6em; } html[data-form=phone] #numbers h3 { margin-top: 1.1em; font-size: 1em; }
@@ -719,7 +720,7 @@ const SLIDES = [
       { t: 'With enough holes, three oxygens beside the vacancy lock into an ozone-like trimer, 0.63 eV lower in energy. The easier of two paths there costs 1.28 eV.', img: '47b', from: [0, 0, 1, 1], to: [.513, 0, .487, 1], alone: 1 },
       { t: 'The way around is kinetic: shield the vacancy with hydrogen during growth, then remove the hydrogen out of equilibrium, so that the useful state stays trapped.', img: '47c', from: [0, 0, 1, 1], to: [.13, 0, .74, 1] }
     ] },
-  { n: 44, head: 'What a wall between two domains is made of', credit: 'Figures 1a, 3b, 3c, 4c and 4d of the paper, © 2023 American Physical Society',
+  { n: 44, head: 'What a domain wall is made of', credit: 'Figures 1a, 3b, 3c, 4c and 4d of the paper, © 2023 American Physical Society',
     steps: [
       { t: 'In a ferroelastic WO3 film two kinds of domains meet in walls only about 25 nm wide. Which symmetry does the crystal have there?', img: '44a', from: [0, 0, 1, 1], to: [0, .44, 1, .56], alone: 1 },
       { t: 'Raman light of a slow vibration at 46 cm⁻¹ gives the answer. Per unit area the walls add about three times as much signal as the domains.', img: '44b', from: [0, 0, 1, 1], to: [0, 0, .495, 1], alone: 1 },
@@ -819,6 +820,7 @@ const PAPERS = [
 const SCREENED = 'Li Be B C N F Na Mg Al Si P S Cl K Ca Sc Ti V Cr Mn Fe Co Ni Cu Ga Ge As Se Br Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Cs Ba La Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi'.split(' ');
 
 const PROCEEDINGS = [
+  { y: 2019, t: 'Improved Mobility and Stability of Indium-free Oxide Thin Film Transistor by Metal Capping Layer', a: 'Ji-Min Park, Ho-Hyun Nahm, Hyun-Suk Kim', v: 'Proceedings of the International Display Workshops', d: '26, 563', doi: '10.36463/idw.2019.0563' },
   { y: 2019, t: 'Highly Stable Thin-Film Transistors Based on Amorphous Perovskite Semiconductors', a: 'Hyoung-Do Kim, Ji-Min Park, Ho-Hyun Nahm, Hyun-Suk Kim*', v: 'SID Symposium Digest', d: '50, 1337–1340', doi: '10.1002/sdtp.13182' },
   { y: 2012, t: 'Microscopic Mechanism of the Negative Bias and Illumination Stress Instability of Amorphous Oxide TFTs', a: 'Yong-Sung Kim, Ho-Hyun Nahm, Dae Hwan Kim', v: 'SID Symposium Digest', d: '43, 95–97', doi: '10.1002/j.2168-0159.2012.tb05719.x' },
   { y: 2012, t: 'Physical Model and Simulation Platform for High-Level Instability-Aware Design of Amorphous Oxide Semiconductor Thin-Film Transistors', a: 'Dae Hwan Kim, Woojoon Kim, Yongsik Kim, Inseok Hur, Minkyung Bae, Dongsik Kong, Hyun Kwang Jeong, Dong Myong Kim, Byung Ahn, Gun Hee Kim, Je-Hun Lee, Ho-Hyun Nahm, Yong-Sung Kim', v: 'SID Symposium Digest', d: '43, 11–14', doi: '10.1002/j.2168-0159.2012.tb05695.x' }
@@ -1063,6 +1065,8 @@ async function readTab(id, tab) {
   catch (e) { if (typeof document === 'undefined') throw e; return rowsOf(await viaScript(url)); }
 }
 const no = s => /^(no|n|false|0|아니오|아니요)$/i.test(String(s || '').trim());
+/* in the public sheet an e-mail address is written "name (at) place": programs that collect addresses do not find it there */
+const mailIn = s => String(s || '').trim().replace(/\s*[([]\s*at\s*[)\]]\s*/i, '@');
 
 function mergeSheet(state, tabs) {
   const find = r => state.papers.find(p => (cleanDoi(r.doi) && cleanDoi(p.doi) === cleanDoi(r.doi)) || (r.title && key(p.t) === key(r.title)));
@@ -1101,7 +1105,7 @@ function mergeSheet(state, tabs) {
   if (by('position').length) P.positions = by('position').map(r => ({ from: r.from, to: r.to, role: r.title, at: r.place, place: r.detail, stage: stage(r), kind: r.id === 'before' ? 'before' : '' }));
   if (by('education').length) P.education = by('education').map(r => ({ from: r.from, to: r.to, role: r.title, at: r.place, stage: stage(r) }));
   if (by('fund').length) P.funds = by('fund').map(r => ({ from: r.from, to: r.to, title: r.title, name: r.place, id: r.id, total: r.detail, year: r.extra }));
-  if (by('reference').length) P.referees = by('reference').map(r => ({ name: r.title, title: r.id, at: r.place, address: r.detail, mail: r.link }));
+  if (by('reference').length) P.referees = by('reference').map(r => ({ name: r.title, title: r.id, at: r.place, address: r.detail, mail: mailIn(r.link) }));
   /* the patent of data.js stays; the sheet can only add further ones */
   P.patents = P.patents.concat(by('patent').filter(r => r.title && r.id && !JSON.stringify(P.patents).includes(r.id)).map(r => ({ title: r.title, korean: '', url: safeUrl(r.link), rows: [['Inventors', r.extra], ['Applicant', r.place], ['Number', r.id], ['Filed', r.from], ['Registered', r.to], ['Note', r.detail]].filter(x => x[1]) })));
   by('person').forEach(r => { const v = r.id === 'photo' ? pictureUrl(r.detail) : r.detail; if (['role', 'at', 'address', 'statement', 'photo'].includes(r.id) && v) P.person = Object.assign({}, P.person, { [r.id]: v }); });
@@ -1207,13 +1211,15 @@ const rgb = (c, a) => a == null ? 'rgb(' + c.join() + ')' : 'rgba(' + c.join() +
 const smooth = (t, a, b) => { const x = Math.max(0, Math.min(1, (t - a) / (b - a))); return x * x * (3 - 2 * x); };
 const mix = (a, b, f) => a + (b - a) * f;
 const TAU = Math.PI * 2, INK = '#0f1b33', DIM = '#53607a', GRID = '#d5dce8';
-let FACE = 'serif';
+let FACE = 'serif', TEXT = 16;   // TEXT: size of the text on the screen of the figure that is drawn
+/* the letters of a figure: four fifths of the text beside it, in a very wide picture up to as large as the text */
+const letters = (w, h, wide) => wide ? Math.max(TEXT * .82, Math.min(TEXT, w / 54)) : h < 190 ? 10.5 : 11.5;
 
-/* text; a part in braces after _ or ^ is set lower or higher: V_{Zn} */
+/* text; a part in braces after _ or ^ is set lower or higher, with a hair of space before what follows: ZnF_{2}/ZnON */
 function write(g, text, x, y, size, o = {}) {
   const parts = String(text).split(/([_^]\{[^}]*\})/).filter(Boolean).map(p => /^[_^]/.test(p) ? { t: p.slice(2, -1), s: .7, d: p[0] === '_' ? .22 : -.36 } : { t: p, s: 1, d: 0 });
   const font = s => (o.italic ? 'italic ' : '') + (o.bold ? '700 ' : '400 ') + size * s + 'px ' + FACE;
-  g.textBaseline = 'alphabetic'; g.textAlign = 'left'; let w = 0; parts.forEach(p => { g.font = font(p.s); p.w = g.measureText(p.t).width; w += p.w; }); if (o.dry) return w;   // only the width is asked for
+  g.textBaseline = 'alphabetic'; g.textAlign = 'left'; let w = 0; parts.forEach((p, i) => { g.font = font(p.s); p.w = g.measureText(p.t).width + (p.s < 1 && i < parts.length - 1 ? size * .05 : 0); w += p.w; }); if (o.dry) return w;   // only the width is asked for
   let at = o.align === 'center' ? x - w / 2 : o.align === 'right' ? x - w : x;
   parts.forEach(p => { g.font = font(p.s); if (o.halo) { g.lineWidth = size * .28; g.lineJoin = 'round'; g.strokeStyle = o.halo; g.strokeText(p.t, at, y + p.d * size); } g.fillStyle = o.fill || INK; g.fillText(p.t, at, y + p.d * size); at += p.w; });
   return w;
@@ -1265,7 +1271,7 @@ const SCENES = {
     alt: 'Atoms around a zinc vacancy in ZnO move from the normal structure to an oxygen dimer and then to an oxygen trimer, while a ball rolls from a metastable to the ground state.',
     steps: [[0, 'A zinc vacancy with holes (h) on the oxygens around it: useful for p-type ZnO, but only metastable.'], [3.3, 'The easiest way out costs 1.28 eV. Two of the oxygens pair up.'], [6.2, 'Then three oxygens lock into a trimer, 0.63 eV lower in energy. It gives electrons away, and the holes are gone.']],
     draw(g, w, h, t) {
-      const wide = w > 520 && h > 240, f = wide ? Math.max(15, w / 54) : h < 190 ? 10.5 : 11.5, top = Math.round(h * (wide ? .36 : .33)), low = h - top - 8, pw = Math.round(Math.min(low * 1.09, w * .54)), ph = low;
+      const wide = w > 520 && h > 240, f = letters(w, h, wide), top = Math.round(h * (wide ? .36 : .33)), low = h - top - 8, pw = Math.round(Math.min(low * 1.09, w * .54)), ph = low;
       const a = track(t, [[0, 0], [4.1, 0], [5, 1], [6.3, 1], [7.4, 2]]), one = Math.min(1, a), two = Math.max(0, a - 1), pos = p => { const i = Math.min(1, Math.floor(a)) * 2, q = a - i / 2; return [mix(p[i], p[i + 2], q), mix(p[i + 1], p[i + 3], q)]; };
       /* the hill */
       const back = g.createLinearGradient(0, 0, w, 0); back.addColorStop(0, '#8b8788'); back.addColorStop(.27, '#ffffff'); back.addColorStop(.76, '#ffffff'); back.addColorStop(1, '#f3b083'); g.fillStyle = back; g.fillRect(0, 0, w, top);
@@ -1305,7 +1311,7 @@ const SCENES = {
     alt: 'Raman maps of stripe domains A and B in a ferroelastic WO3 film for four directions of the light polarisation, beside a polar plot of the intensity.',
     steps: [[0, 'Raman light of a ferroelastic WO_{3} film at 46 cm^{-1}. With the laser polarised at 0°, domain B is bright.'], [3, 'At 45° both domains fade and the walls between them stand out.'], [6.5, 'At 90° domain A is bright instead.'], [10, 'At 135° the walls stand out again. The green curve includes A and B; the wall alone answers alike at every angle: it is more symmetric than both.']],
     draw(g, w, h, t) {
-      const wide = w > 520, f = wide ? Math.max(15, w / 54) : 12, foot = f * 1.9, m = Math.round(Math.min(h - foot - f * 1.6, w * .5)), ts = (m - 24) / 4, strip = w > 440 && h - m - foot - f * 1.6 >= ts + f * 1.6 ? ts + f * 1.6 : 0, my = Math.round((h - strip - m - foot - f * 1.6) / 2 + f * 1.6), q = t / 3.5, i = Math.floor(q) % 4, r = q - Math.floor(q), turn = smooth(r, .66, 1), deg = (i + turn) * 45, ang = deg * Math.PI / 180, next = (i + 1) % 4;
+      const wide = w > 520, f = wide ? letters(w, h, wide) : 12, foot = f * 1.9, m = Math.round(Math.min(h - foot - f * 1.6, w * .5)), ts = (m - 24) / 4, strip = w > 440 && h - m - foot - f * 1.6 >= ts + f * 1.6 ? ts + f * 1.6 : 0, my = Math.round((h - strip - m - foot - f * 1.6) / 2 + f * 1.6), q = t / 3.5, i = Math.floor(q) % 4, r = q - Math.floor(q), turn = smooth(r, .66, 1), deg = (i + turn) * 45, ang = deg * Math.PI / 180, next = (i + 1) % 4;
       const map = k => PICS['44m' + k * 45]; const put = (k, a) => { const p = map(k); if (p && p.complete && p.naturalWidth) { g.globalAlpha = a; g.drawImage(p, 0, my, m, m); g.globalAlpha = 1; } }; g.fillStyle = '#1a0503'; g.fillRect(0, my, m, m); put(i, 1); if (turn > 0) put(next, turn);
       const range = [[70, 1906], [287, 648], [87, 1826], [289, 656]][turn < .5 ? i : next], c = g.createLinearGradient(m * .22, 0, m * .55, 0); c.addColorStop(0, '#160202'); c.addColorStop(.3, '#7d1805'); c.addColorStop(.62, '#d9640e'); c.addColorStop(.86, '#f8c53d'); c.addColorStop(1, '#fdf98a'); g.fillStyle = c; g.fillRect(m * .22, my + m + f * .75, m * .33, f * .62); write(g, range[0], m * .2, my + m + f * 1.33, f * .92, { align: 'right' }); write(g, range[1] + ' counts', m * .57, my + m + f * 1.33, f * .92);
       write(g, Math.round(turn > 0 && turn < 1 ? deg : (turn ? next : i) * 45) % 180 + '°', 0, my - f * .5, f * 1.45); write(g, '46 cm^{-1}', m, my - f * .5, f, { align: 'right' });
@@ -1327,7 +1333,7 @@ const SCENES = {
     alt: 'Atoms of a ZnON film under a ZnF2 cap before and after molecular dynamics, with a nitrogen vacancy that rises to the interface, beside the current of transistors with and without the cap.',
     steps: [[0, 'A ZnON film under a ZnF_{2} cap. The missing nitrogen (V_{N}) is a shallow donor and feeds free electrons to the film.'], [2.6, '10 ps at 1000 K: the atoms rearrange, and the vacancy moves up to the interface with the cap.'], [7.4, 'There it becomes a deep level and holds its electrons. The threshold of the transistor rises from −9 to 4 V. With the cap, the mobility stays near 100 cm²/V·s through 8 weeks in air.']],
     draw(g, w, h, t) {
-      const C = CAP.ready || (CAP.ready = readCap()), wide = w > 520, f = wide ? Math.max(15, w / 54) : h < 190 ? 10.5 : 11.5, H = Math.round(h - f * 1.75), sw = Math.round(Math.min(w * .44, (H - 4) * .625, Math.max(w * .3, w - 3 - f * 17.4))), s = sw / 985.5, oy = (H - 1583 * s) / 2, go1 = smooth(t, 2.8, 7), hot = smooth(t, 2.4, 3.2) * (1 - smooth(t, 6.6, 7.6));
+      const C = CAP.ready || (CAP.ready = readCap()), wide = w > 520, f = letters(w, h, wide), H = Math.round(h - f * 1.75), sw = Math.round(Math.min(w * .44, (H - 4) * .625, Math.max(w * .3, w - 3 - f * 17.4))), s = sw / 985.5, oy = (H - 1583 * s) / 2, go1 = smooth(t, 2.8, 7), hot = smooth(t, 2.4, 3.2) * (1 - smooth(t, 6.6, 7.6));
       g.save(); g.beginPath(); g.rect(0, 0, sw, H); g.clip(); g.fillStyle = '#eef9ee'; g.fillRect(0, 0, sw, oy + 560 * s); g.fillStyle = '#f3f3f1'; g.fillRect(0, oy + 560 * s, sw, H);
       const at = C.atoms.map((a, i) => { const free = a.y > 215 && a.y < 1300 ? 1 : .12, e = go1; return { a, x: (mix(a.x, a.u, e) + Math.sin(t * (9 + i % 5) + i * 1.7) * 9 * hot * free) * s, y: oy + (mix(a.y, a.v, e) + Math.cos(t * (8 + i % 7) + i) * 9 * hot * free) * s, on: a.only === 1 ? 1 - e : a.only === 2 ? e : 1 }; });
       const zinc = [128, 128, 122], tone = { F: [28, 214, 40], N: [176, 187, 222], O: [235, 32, 28] }, W = sw, near = (x, y) => x + W * Math.round((y - x) / W), pics = [];
@@ -1371,9 +1377,9 @@ function startScenes(root, calm) {
   const all = [...root.querySelectorAll('.move')].map(box => {
     const cv = box.querySelector('canvas'), bar = box.querySelector('input'), knob = box.querySelector('.play button'), tabs = [...box.querySelectorAll('[data-show]')], texts = [...box.querySelectorAll('.tell p')], sources = [...box.parentNode.querySelectorAll('.source [data-of]')], me = { box, cv, list: SHOWS[box.dataset.class], id: '', sc: null, t: 0, play: !calm, stay: false, seen: false, hold: 0, fade: 0, old: null };
     let tell = [];
-    me.size = () => { const w = cv.clientWidth, h = cv.clientHeight, d = Math.min(2.5, devicePixelRatio || 1); if (!w || !h) return; if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); } cv.dataset.dpr = d; me.w = w; me.h = h; me.d = d; me.draw(); };
+    me.size = () => { const w = cv.clientWidth, h = cv.clientHeight, d = Math.min(2.5, devicePixelRatio || 1); if (!w || !h) return; if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); } cv.dataset.dpr = d; me.w = w; me.h = h; me.d = d; me.text = parseFloat(getComputedStyle(cv).fontSize) || 16; me.draw(); };
     me.draw = () => {
-      if (!me.w) return; const g = cv.getContext('2d'), sc = me.sc; g.setTransform(me.d, 0, 0, me.d, 0, 0); g.clearRect(0, 0, me.w, me.h); sc.draw(g, me.w, me.h, me.t);
+      if (!me.w) return; const g = cv.getContext('2d'), sc = me.sc; g.setTransform(me.d, 0, 0, me.d, 0, 0); g.clearRect(0, 0, me.w, me.h); TEXT = me.text; sc.draw(g, me.w, me.h, me.t);
       if (me.fade > 0 && me.old) { g.globalAlpha = me.fade; g.drawImage(me.old, 0, 0, me.w, me.h); g.globalAlpha = 1; }
       const f = me.t / sc.long; if (!me.hold) bar.value = Math.round(f * 1000); bar.style.setProperty('--at', f * 100 + '%'); let k = 0; sc.steps.forEach((x, i) => { if (me.t >= x[0]) k = i; }); tell.forEach((p, i) => p.classList.toggle('on', i === k));
     };
@@ -1467,7 +1473,7 @@ Object.assign(SCENES, {
     alt: 'A hydrogen atom in ZnO leaves the oxygen site for a hollow site, and the vacancy left behind traps two electrons. Light sends it back. Beside it the formation energy against the Fermi level and the energy along the way.',
     steps: [[0, 'Hydrogen on an oxygen site of ZnO (H_{O}^{+}) gives its electron to the crystal. With more and more electrons the Fermi level rises.'], [4.4, 'Close to the conduction band, hydrogen moves 1.92 Å aside, and the vacancy it leaves traps two electrons (H-DX^{−}). This sets the doping limit, about 10^{18} cm^{−3}.'], [9.6, 'Light lifts the trapped electrons out again, and hydrogen returns to the oxygen site.'], [12.6, 'In the dark a barrier of 0.36 eV slows the way back, so the crystal keeps on conducting: persistent photoconductivity.']],
     draw(g, w, h, t) {
-      const M = ZNOH || (ZNOH = wurtzite()), wide = w > 520, f = wide ? Math.max(15, w / 54) : h < 190 ? 10.5 : 11.5, side = h < w * .72, blue = '#1414d8', red = '#d11a1a', gap = f * .8, cw = side ? Math.round(w * .5) : w, ch = side ? h : Math.round(h * .53), solo = side && h < f * 20, turn = track(t, [[0, 0], [4.9, 0], [5.5, 1], [7.6, 1], [8.1, 0], [9.5, 0], [10, 1]]);   // solo: in a low picture the two plots take turns
+      const M = ZNOH || (ZNOH = wurtzite()), wide = w > 520, f = letters(w, h, wide), side = h < w * .72, blue = '#1414d8', red = '#d11a1a', gap = f * .8, cw = side ? Math.round(w * .5) : w, ch = side ? h : Math.round(h * .53), solo = side && h < f * 20, turn = track(t, [[0, 0], [4.9, 0], [5.5, 1], [7.6, 1], [8.1, 0], [9.5, 0], [10, 1]]);   // solo: in a low picture the two plots take turns
       /* how far the hydrogen has moved: over the hill, back under light, two attempts in the dark */
       const q = track(t, [[0, 0], [5, 0], [6.1, .5], [7.2, 1], [10.9, 1], [12, 0], [13.2, 0], [13.9, .2], [14.6, 0], [15, 0], [15.7, .24], [16.4, 0]]), held = smooth(t, 5.9, 7) * (1 - smooth(t, 10.4, 11)), S = Math.max(cw / 9.6, ch / 6.4), D = 32.45, yaw = (-5.15 + 8 * Math.sin(TAU * t / 8.5)) * Math.PI / 180, tip = 5.57 * Math.PI / 180, cy0 = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(tip), sp = Math.sin(tip), cx = cw * .5 - .1 * S, cy = ch * .5 - .35 * S;
       const see = ([X, Y, Z]) => { const a = X * cy0 + Z * sy, b = Z * cy0 - X * sy, y = Y * cp - b * sp, z = Y * sp + b * cp, m = S * D / (D - z); return [cx + a * m, cy - y * m, m, z]; }, haze = z => Math.max(0, Math.min(8, Math.round((1.9 - z) * 1.2)));
@@ -1511,7 +1517,7 @@ Object.assign(SCENES, {
     alt: 'Two channels of oxygen ions and vacancies in calcium-doped bismuth ferrite. With three of four sites empty the ions hop one by one over a high barrier. Where ions and vacancies alternate, all of them hop together over a lower one.',
     steps: [[0, 'Calcium-doped BiFeO_{3} holds channels of oxygen vacancies (V_{O}). Oxygen ions travel through them from site to site.'], [3, 'With three of four sites empty the ions are far apart: each climbs a barrier of 0.82 eV alone. This is individual diffusion.'], [8, 'Oxygen, vacancy, oxygen, vacancy: now the ions move in step and hop all at once. This collective diffusion costs only 0.40 eV.'], [13, 'Only the alternating order makes the motion coherent. Measured in the films: 0.43 eV at 45 % calcium, about 0.9 eV in the phases away from it.']],
     draw(g, w, h, t) {
-      const wide = w > 520, f = wide ? Math.max(15, w / 54) : h < 190 ? 10.5 : 11.5, side = h < Math.max(w * .66, wide ? 0 : 212), blue = '#1414d8', red = '#d11a1a', head = f * 1.5, gap = f * .7, sw = side ? Math.round(w * (wide ? .58 : .56)) : w, low = side ? 0 : h * .43;
+      const wide = w > 520, f = letters(w, h, wide), side = h < Math.max(w * .66, wide ? 0 : 212), blue = '#1414d8', red = '#d11a1a', head = f * 1.5, gap = f * .7, sw = side ? Math.round(w * (wide ? .58 : .56)) : w, low = side ? 0 : h * .43;
       const room = ((side ? h : h - low) - gap) / 2 - head, p = Math.min(sw / 8.4, room / 2.75), sh = Math.min(room, p * 3.5), y0 = side ? (h - 2 * (head + sh) - gap) / 2 : 0, count = sw / p, seen = Math.floor((count - 1) / 4) + 1;
       const lit1 = 1 - smooth(t, 8, 8.6) * (1 - smooth(t, 13, 13.6)), lit2 = 1 - smooth(t, 3, 3.6) * (1 - smooth(t, 8, 8.6)), order = [[1, 0], [1, 0], [1, 0, 2], [1, 3, 0, 2]][Math.min(3, seen - 1)], who = i => order[i % order.length];
       /* phase I: one after the other, most of them in vain; phase II: all at once */
@@ -1544,7 +1550,7 @@ Object.assign(SCENES, {
     alt: 'Calculated structures of amorphous zinc tin oxide with more and more barium. Below, the density of states, whose tail and donor states shrink, and beside them the threshold shift of transistors with and without barium.',
     steps: [[0, 'Amorphous ZnSnO_{3} conducts well without indium. But tail states and missing oxygen let light and bias shift its transistors.'], [4, 'The design: mix in BaSnO_{3}. It has the same kind of Sn–O network, so the conduction band stays. Barium restores order, and the harmful states shrink.'], [9.4, 'One hour of light and negative bias now shifts the threshold by only 0.87 V, almost nine times less, at a mobility of 20.5 cm²/V·s.']],
     draw(g, w, h, t) {
-      const wide = w > 520 && h > 200, f = wide ? Math.max(15, w / 54) : h < 190 ? 10.5 : 11.5, gap = f * .9, row = (w - 16) / 3.189, grid = wide && h - row - gap > f * 11, three = grid || wide && h < w * .72, r = Math.round(grid ? row : three ? Math.min(h * .47, (w - f * 16.6) / 3.27) : Math.min(h * (h < 230 ? .54 : .48), w * .47 / 1.063)), pw = Math.round(r * 1.063), dw = grid ? Math.round(w * .6) : w, qw = grid ? dw : three ? pw * 3 + 16 : pw, M = MIXED, k = track(t, [[0, 0], [4.4, 0], [5.3, 1], [6.5, 1], [7.4, 2]]), u = track(t, [[4.6, 0], [5.6, .3], [6.7, .3], [8.6, 1]]), light = Math.max(smooth(t, 1, 1.4) * (1 - smooth(t, 3.6, 4)), smooth(t, 9.7, 10.1) * (1 - smooth(t, 12.4, 12.8))), pic = PICS['33b'];
+      const wide = w > 520 && h > 200, f = letters(w, h, wide), gap = f * .9, row = (w - 16) / 3.189, grid = wide && h - row - gap > f * 11, three = grid || wide && h < w * .72, r = Math.round(grid ? row : three ? Math.min(h * .47, (w - f * 16.6) / 3.27) : Math.min(h * (h < 230 ? .54 : .48), w * .47 / 1.063)), pw = Math.round(r * 1.063), dw = grid ? Math.round(w * .6) : w, qw = grid ? dw : three ? pw * 3 + 16 : pw, M = MIXED, k = track(t, [[0, 0], [4.4, 0], [5.3, 1], [6.5, 1], [7.4, 2]]), u = track(t, [[4.6, 0], [5.6, .3], [6.7, .3], [8.6, 1]]), light = Math.max(smooth(t, 1, 1.4) * (1 - smooth(t, 3.6, 4)), smooth(t, 9.7, 10.1) * (1 - smooth(t, 12.4, 12.8))), pic = PICS['33b'];
       /* the structures: side by side where there is room, else one after the other; grid: the plot of the transistors stands beside the states, else beside the structures */
       const now = Math.round(k), show = (i, x, on) => { const c = M.cut[i], X = v => x + (v - c[0]) / c[2] * pw, Y = v => (v - c[1]) / c[3] * r; if (on < .02) return; g.globalAlpha = on; g.fillStyle = '#fff'; g.fillRect(x, 0, pw, r); if (pic && pic.complete && pic.naturalWidth) g.drawImage(pic, c[0], c[1], c[2], c[3], x, 0, pw, r); if (i === 2) { g.fillStyle = '#fff'; g.fillRect(X(769), Y(33), 26 / c[2] * pw, 17 / c[3] * r); }   // its printed "Sn" lies under the name
         if (i === now) M.ba[i].forEach(([bx, by], n) => { const p = (t * .7 + n * .21) % 1; g.globalAlpha = on * (1 - p) * .9; g.beginPath(); g.arc(X(bx), Y(by), r * (.055 + .075 * p), 0, TAU); g.lineWidth = Math.max(1.5, r * .014); g.strokeStyle = '#0aa52c'; g.stroke(); });
@@ -1572,7 +1578,7 @@ Object.assign(SCENES, {
     alt: 'Two oxygen atoms in amorphous InGaZnO4 lose two electrons, join into a peroxide and separate again much later. Beside them the energy and the level of the electrons against the distance of the two atoms.',
     steps: [[0, 'Amorphous InGaZnO_{4}: the highest filled level belongs partly to pairs of close oxygens, here 2.64 Å apart. It is antibonding (ppσ*).'], [3.4, 'Light and a negative gate voltage take its two electrons away. Over a barrier of only 0.26 eV the oxygens now bond: a peroxide, O_{2}^{2−}.'], [8.4, 'The bond lifts the empty level far into the conduction band, so two electrons stay free. That explains transistors that drift under light and negative bias.'], [12, 'The way back costs 0.69 eV on this curve and 0.97 eV with a hybrid functional; 0.9 to 1.0 eV was measured. Recovery takes about a day.']],
     draw(g, w, h, t) {
-      const wide = w > 520, f = wide ? Math.max(15, w / 54) : h < 190 ? 10.5 : 11.5, side = h < w * .72, broad = wide && h > 360, gap = f * .8, blue = '#1414d8', red = '#d11a1a', cw = side ? Math.round((w - gap) * (wide ? .52 : .48)) : w, ch = side ? (broad ? Math.round(Math.min(h * .55, cw / 1.66)) : h) : Math.round(h * .48), solo = side && !broad && h < f * 20, turn = track(t, [[0, 1], [3.2, 1], [3.7, 0], [8.2, 0], [8.7, 1], [11.7, 1], [12.2, 0]]), veil = (on, x, y, w, h) => { if (solo && on < 1) { g.fillStyle = 'rgba(255,255,255,' + (1 - on) + ')'; g.fillRect(x - 1, y, w + 2, h); } };
+      const wide = w > 520, f = letters(w, h, wide), side = h < w * .72, broad = wide && h > 360, gap = f * .8, blue = '#1414d8', red = '#d11a1a', cw = side ? Math.round((w - gap) * (wide ? .52 : .48)) : w, ch = side ? (broad ? Math.round(Math.min(h * .55, cw / 1.66)) : h) : Math.round(h * .48), solo = side && !broad && h < f * 20, turn = track(t, [[0, 1], [3.2, 1], [3.7, 0], [8.2, 0], [8.7, 1], [11.7, 1], [12.2, 0]]), veil = (on, x, y, w, h) => { if (solo && on < 1) { g.fillStyle = 'rgba(255,255,255,' + (1 - on) + ')'; g.fillRect(x - 1, y, w + 2, h); } };
       /* the way: distance of the two oxygens, and which of the two curves holds */
       const d = track(t, [[0, 2.636], [5, 2.636], [6.3, 2.019], [7.6, 1.504], [12.3, 1.504], [12.9, 1.74], [13.5, 1.504], [13.8, 1.504], [15.2, 1.857], [16.3, 2.636]]), back = t > 8.6, gone = smooth(t, 4.2, 4.8) * (1 - smooth(t, 15.2, 15.6)), empty = t > 4.5 && t < 15.35, A = PAIR;
       const from = back ? (d > 1.857 ? 3 : 2) : d > 2.019 ? 0 : 1, to = back ? (d > 1.857 ? 0 : 3) : from + 1, part = back ? (d > 1.857 ? (d - 1.857) / .779 : (d - 1.504) / .353) : d > 2.019 ? (2.636 - d) / .617 : (2.019 - d) / .515, blend2 = (a, b) => mix(a, b, part);
@@ -1645,7 +1651,7 @@ function fit() {
   stops.forEach(stop => {
     const parts = partsOf(stop), set = k => { parts.forEach(p => p.style.setProperty('--k', k)); if (stop.id === 'publications') steady(); };
     const boxes = [stop, ...parts, ...stop.querySelectorAll('#screen, .map, .classes button' + (wide() ? ', .fill' : ''))], ok = () => boxes.every(p => p.scrollHeight <= p.clientHeight && p.scrollWidth <= p.clientWidth + 1);
-    const figure = stop.querySelector('canvas'), need = figure && !wide() ? figure.clientWidth * tallest(figure.parentNode.dataset.class) * (phone() ? 1 : .8) : 0;   // beside the text the figure loses nothing
+    const figure = stop.querySelector('canvas'), need = figure && !wide() ? Math.min(parseFloat(getComputedStyle(figure).maxHeight), figure.clientWidth * tallest(figure.parentNode.dataset.class) * (phone() ? 1 : .8)) - 1 : 0;   // above the lists the figure keeps its full height, which style.css sets; beside the text it loses nothing
     parts.forEach(p => p.classList.remove('tight')); set(1);
     if (phone() && figure && (!ok() || figure.clientHeight < need / 2)) stop.querySelectorAll('.fill li').forEach(x => { x.hidden = true; });   // on a small phone the figure is worth more than the title of one more paper
     if (!ok()) {
@@ -1841,10 +1847,10 @@ function pictureOf(step) {
   if (step.img && FIGS[step.img]) return Object.assign({ key: step.img }, FIGS[step.img]);
   return step.url ? { key: step.url, src: step.url, w: 0, h: 0 } : null;
 }
-/* puts the wanted part [left, top, width, height] of a picture into the middle of the stage; alone hides the rest of the picture */
+/* puts the wanted part [left, top, width, height] of a picture into the middle of the stage, with a margin around it; alone hides the rest of the picture */
 function aim(img, part, ms, alone) {
   const S = { width: $('stage').clientWidth, height: $('stage').clientHeight }, w = +img.dataset.w || img.naturalWidth || 1000, h = +img.dataset.h || img.naturalHeight || 750, [x, y, a, b] = part || [0, 0, 1, 1];
-  const pad = phone() ? 8 : 18, s = Math.min((S.width - 2 * pad) / (a * w), (S.height - 2 * pad) / (b * h), 2.6);
+  const pad = phone() ? 12 : Math.max(12, Math.min(S.width, S.height * 1.3) * .06), s = Math.min((S.width - 2 * pad) / (a * w), (S.height - 2 * pad) / (b * h), 2.6);
   img.style.width = w + 'px'; img.style.height = h + 'px'; img.style.transitionDuration = '.55s, ' + ms + 'ms, ' + ms + 'ms';
   img.style.clipPath = 'inset(' + (alone ? [y, 1 - x - a, 1 - y - b, x] : [0, 0, 0, 0]).map(v => Math.max(0, v * 100).toFixed(2) + '%').join(' ') + ')';
   img.style.transform = 'translate(' + (S.width / 2 - (x + a / 2) * w * s) + 'px,' + (S.height / 2 - (y + b / 2) * h * s) + 'px) scale(' + s + ')';
